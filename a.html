@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa Eletrônico</title>
+</head>
+<body>
+<script>
+let saldo = 1000;
+let historico = []; // array para registrar operações
+
+while (true) {
+    let escolha = prompt(`
+1 - Ver saldo
+2 - Depositar
+3 - Sacar
+4 - Histórico de transações
+5 - Sair`)
+
+    if (escolha === "1") {
+        alert(`Seu saldo atual é R$ ${saldo}`)
+    } 
+    else if (escolha === "2") {
+        let Depositar = Number(prompt('Digite quanto você quer depositar:'))
+        if (Depositar > 0) {
+            saldo += Depositar
+            historico.push(`Depósito de R$ ${Depositar}`)
+            alert(`Depósito realizado! Seu saldo agora é R$ ${saldo}`)
+        } else {
+            alert('❌ Valor inválido para depósito!')
+        }
+    } 
+    else if (escolha === "3") {
+        let sacar = Number(prompt('Digite quanto você quer sacar:'))
+        if (sacar > saldo || sacar <= 0) {
+            alert('❌ Saque inválido ou saldo insuficiente!')
+        } else {
+            saldo -= sacar
+            historico.push(`Saque de R$ ${sacar}`)
+            alert(`Saque realizado! Seu saldo agora é R$ ${saldo}`)
+        }
+    } 
+    else if (escolha === "4") {
+        if (historico.length === 0) {
+            alert("Nenhuma transação registrada ainda.")
+        } else {
+            let texto = "📜 Histórico de transações:\n"
+            for (let i = 0; i < historico.length; i++) {
+                texto += `${i+1} - ${historico[i]}\n`
+            }
+            alert(texto)
+        }
+    } 
+    else if (escolha === "5") {
+        alert("👋 Saindo... até logo!")
+        break
+    } 
+    else {
+        alert("⚠️ Opção inválida! Tente novamente.")
+    }
+}
+</script>
+</body>
+</html>
+
+
+
+
+</body>
+</html>
